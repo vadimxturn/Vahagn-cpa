@@ -284,10 +284,9 @@ button {
   top: 429px;
   width: var(--size);
   height: var(--size);
-  transform: translate(
-    calc(-50% + var(--px) * var(--depth) * 6px),
-    calc(-50% + var(--py) * var(--depth) * 5px)
-  );
+  /* centered with margins (not translate) so the mobile `scale` stays centered */
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  transform: translate(calc(var(--px) * var(--depth) * 6px), calc(var(--py) * var(--depth) * 5px));
 }
 
 .orbit__ring {
@@ -760,6 +759,8 @@ button {
   /* rings centered behind the headline, kept clear of the copy */
   .orbit { top: calc(250px + env(safe-area-inset-top)); scale: 0.44; }
   .orbit__light { width: 8px; height: 8px; margin: -4px 0 0 -4px; }
+  /* rings are scaled down here, so thicken the stroke to stay ~1px on screen */
+  .orbit__path { stroke-width: 3.2; }
   .orbit__comet { display: none; }
 
   /* even 2 × 2 grid of services */
