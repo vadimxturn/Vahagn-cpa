@@ -16,6 +16,19 @@ export default function Header() {
 
   const current = hover ?? active;
 
+  // Lock page scroll and allow Esc to close while the phone menu is open.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => e.key === 'Escape' && setMenuOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [menuOpen]);
+
   // Slide the gold pill under whichever item is hovered (or active).
   useEffect(() => {
     const measure = () => {
@@ -56,7 +69,16 @@ export default function Header() {
             {item.label}
           </a>
         ))}
+        <a href="tel:+19167904159" className="menu__call">
+          Call (916) 790-4159 <span>↗</span>
+        </a>
       </nav>
+
+      <div
+        className={`menu-backdrop ${menuOpen ? 'is-open' : ''}`}
+        onClick={() => setMenuOpen(false)}
+        aria-hidden="true"
+      />
 
       <a href="tel:+19167904159" className="call">
         (916) 790-4159 <span className="call__arrow">↗</span>

@@ -65,10 +65,16 @@ export default function Hero() {
             Tax planning, accounting, and payroll for business owners
             <br className="br-desktop" /> in Folsom and across the Sacramento area.
           </p>
-          <a href="#contact" className="cta">
-            <span className="cta__shine" aria-hidden="true" />
-            Book a consultation <span className="cta__arrow">↗</span>
-          </a>
+          <div className="hero__actions">
+            <a href="#contact" className="cta">
+              <span className="cta__shine" aria-hidden="true" />
+              Book a consultation <span className="cta__arrow">↗</span>
+            </a>
+            {/* phone only: one-tap call */}
+            <a href="tel:+19167904159" className="cta-call">
+              Call (916) 790-4159 <span className="call__arrow">↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
